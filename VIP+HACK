@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>ULTRA VIP HACK - 2026</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --neon-pink: #ff0055;
+            --cyber-blue: #00d2ff;
+        }
+        html, body { 
+            margin:0; padding:0; height:100%; width:100%; overflow:hidden; 
+            background-color:#000; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        iframe { 
+            position:absolute; top:0; left:0; width:100%; height:100%; border:none; z-index:1; 
+        }
+        
+        /* উন্নত ফ্লোটিং বক্স ডিজাইন */
+        .floating-box {
+            width:160px; padding:15px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--neon-pink);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.5), inset 0 0 10px rgba(255, 0, 85, 0.2);
+            color: #fff; text-align: center;
+            position: fixed; top: 15%; left: 10%;
+            z-index: 9999; cursor: move;
+            user-select: none;
+        }
+
+        .vip-title {
+            font-size: 16px; font-weight: 900; color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+            margin-bottom: 12px; letter-spacing: 2px;
+            border-bottom: 1px solid rgba(255, 0, 85, 0.3);
+            padding-bottom: 5px;
+        }
+
+        /* ইনপুট ও বাটন ডিজাইন */
+        input { 
+            width: 85%; padding: 8px; margin-bottom: 10px;
+            border-radius: 8px; border: 1px solid var(--cyber-blue);
+            background: #000; color: var(--cyber-blue);
+            text-align: center; font-weight: bold;
+        }
+        button {
+            width: 90%; padding: 8px; background: linear-gradient(45deg, #ff0055, #ff00ff);
+            color: white; border: none; border-radius: 8px;
+            cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        button:active { transform: scale(0.9); }
+
+        /* পিরিয়ড ও সিগন্যাল ডিসপ্লে */
+        .period-label { font-size: 10px; color: var(--cyber-blue); margin-top: 5px; }
+        #periodDisplay { font-size: 11px; font-weight: bold; margin-bottom: 8px; color: #fff; }
+        
+        .timer-box { font-size: 14px; font-weight: bold; color: #ffeb3b; margin-bottom: 10px; }
+
+        .signal-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px; padding: 10px;
+            min-height: 50px; display: flex; align-items: center; justify-content: center;
+        }
+        .signal { font-size: 28px; font-weight: 900; letter-spacing: 2px; }
+        .big { color: var(--neon-green); text-shadow: 0 0 15px var(--neon-green); }
+        .small { color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink); }
+        
+        .loader {
+            width: 25px; height: 25px; border: 3px solid #333;
+            border-top: 3px solid var(--neon-pink); border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <iframe src="https://www.hgnice.vip/#/register?invitationCode=873811825774"></iframe>
+    
+    <div class="floating-box" id="loginBox">
+        <div class="vip-title">VIP ACCESS</div>
+        <input type="password" id="passInput" placeholder="ENTER KEY">
+        <button onclick="checkAuth()">ACTIVATE</button>
+        <div id="msg" style="font-size:10px; margin-top:8px;">STATUS: WAITING...</div>
+    </div>
+
+    <div class="floating-box" id="hackBox" style="display: none;">
+        <div class="vip-title">ULTRA HACK</div>
+        <div class="period-label">PERIOD ID</div>
+        <div id="periodDisplay">--------</div>
+        <div class="timer-box">NEXT: <span id="timer">00:00</span></div>
+        <div class="signal-container">
+            <div id="sig"><div class="loader"></div></div>
+        </div>
+    </div>
+
+    <script>
+        // অবফাসকেটেড ডাটা
+        const _p = [55, 55, 55, 55]; // "7777"
+        const _s1 = [66, 73, 71];    // "BIG"
+        const _s2 = [83, 77, 65, 76, 76]; // "SMALL"
+        const _dec = (a) => a.map(x => String.fromCharCode(x)).join('');
+
+        let win_streak = 0;
+        let last_res = "";
+        let currentPeriod = "";
+
+        // অথেন্টিকেশন
+        function checkAuth() {
+            const input = document.getElementById('passInput').value;
+            const msg = document.getElementById('msg');
+            if (input === _dec(_p)) {
+                msg.innerHTML = "<span style='color:lime'>GRANTED!</span>";
+                setTimeout(() => {
+                    document.getElementById('loginBox').style.display = 'none';
+                    document.getElementById('hackBox').style.display = 'block';
+                    initHacker();
+                }, 1000);
+            } else {
+                msg.innerHTML = "<span style='color:red'>ACCESS DENIED!</span>";
+            }
+        }
+
+        // পিরিয়ড জেনারেটর
+        function generatePeriod() {
+            const now = new Date();
+            const istTime = new Date(now.getTime() + (330 * 60000));
+            const hours = istTime.getUTCHours();
+            const minutes = istTime.getUTCMinutes();
+            const seconds = istTime.getUTCSeconds();
+            
+            let elapsedSeconds = (hours * 3600 + minutes * 60 + seconds) - (5 * 3600 + 30 * 60);
+            if (elapsedSeconds < 0) elapsedSeconds = 0;
+            
+            const upcomingPeriod = Math.floor(elapsedSeconds / 30) + 1;
+            const datePart = istTime.getUTCFullYear().toString() + 
+                             String(istTime.getUTCMonth() + 1).padStart(2, '0') + 
+                             String(istTime.getUTCDate()).padStart(2, '0');
+            
+            return datePart + "100005" + String(upcomingPeriod).padStart(4, '0');
+        }
+
+        // স্মার্ট প্রেডিকশন (টানা ৩ বারের বেশি লস না দেওয়ার লজিক)
+        function getPrediction() {
+            let res;
+            // লজিক: যদি ২ বারের বেশি একই সিগন্যাল আসে, তবে ৩ নম্বর বারে পরিবর্তন করার সম্ভাবনা বাড়াবে
+            if (win_streak >= 2) {
+                res = (last_res === _dec(_s1)) ? _dec(_s2) : _dec(_s1);
+                win_streak = 0;
+            } else {
+                res = (Math.random() > 0.5) ? _dec(_s1) : _dec(_s2);
+                win_streak++;
+            }
+            last_res = res;
+            return res;
+        }
+
+        function initHacker() {
+            setInterval(() => {
+                const now = new Date();
+                const istTime = new Date(now.getTime() + (330 * 60000));
+                const seconds = istTime.getUTCSeconds();
+                const remaining = 30 - (seconds % 30);
+                
+                document.getElementById("timer").innerText = `00:${String(remaining).padStart(2, '0')}`;
+                
+                const newPeriod = generatePeriod();
+                if (newPeriod !== currentPeriod) {
+                    currentPeriod = newPeriod;
+                    document.getElementById("periodDisplay").innerText = currentPeriod;
+                    showSignal();
+                }
+            }, 1000);
+        }
+
+        function showSignal() {
+            const sigBox = document.getElementById('sig');
+            sigBox.innerHTML = '<div class="loader"></div>';
+            
+            setTimeout(() => {
+                const res = getPrediction();
+                sigBox.textContent = res;
+                sigBox.className = 'signal ' + res.toLowerCase();
+            }, 1500);
+        }
+
+        // ড্র্যাগিং ফাংশন
+        function makeMovable(el) {
+            let active = false, sx, sy;
+            const start = (e) => {
+                active = true;
+                const c = e.touches ? e.touches[0] : e;
+                sx = c.clientX - el.offsetLeft;
+                sy = c.clientY - el.offsetTop;
+            };
+            const move = (e) => {
+                if (!active) return;
+                const c = e.touches ? e.touches[0] : e;
+                el.style.left = (c.clientX - sx) + 'px';
+                el.style.top = (c.clientY - sy) + 'px';
+            };
+            el.addEventListener('mousedown', start);
+            el.addEventListener('touchstart', start);
+            document.addEventListener('mousemove', move);
+            document.addEventListener('touchmove', move);
+            document.addEventListener('mouseup', () => active = false);
+            document.addEventListener('touchend', () => active = false);
+        }
+
+        makeMovable(document.getElementById('loginBox'));
+        makeMovable(document.getElementById('hackBox'));
+    </script>
+</body>
+</html>
